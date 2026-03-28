@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RGIT Connect - Home</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="left">RGIT Connect</div>
+    <div class="right">
+      <a href="/share.html">Share</a>
+      <a href="/search.html">Search</a>
+      <a href="/doubts.html">Doubts</a>
+      <a href="/announcements.html">Announcements</a>
+      <a href="/admin.html">Admin</a>
+      <form method="post" action="/api/auth/logout" style="display:inline"><button type="submit" style="margin-top: 0px;">Logout</button></form>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section>
+      <h2>Recent Announcements</h2>
+      <ul id="announcements"></ul>
+    </section>
+  </main>
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('/api/announcements?limit=5');
+        const data = await res.json();
+        const ul = document.getElementById('announcements');
+        ul.innerHTML = '';
+        data.forEach(a => {
+          const li = document.createElement('li');
+          li.textContent = a.announcementText;
+          ul.appendChild(li);
+        });
+      } catch (e) {
+        const ul = document.getElementById('announcements');
+        ul.innerHTML = '<li style="color:red">Failed to load announcements</li>';
+      }
+    })();
+  </script>
+</body>
+</html>

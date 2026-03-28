@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RGIT Connect - Register</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/register.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Register</h1>
+    <form id="registerForm">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter username" required />
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter email" required />
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required />
+      <button type="submit">Register</button>
+    </form>
+    <div id="message" class="status-message" aria-live="polite"></div>
+    <p><a class="text-link" href="/login.html">Back to login</a></p>
+    <p><a class="text-link" href="/">Back to Home</a></p>
+  </div>
+</body>
+</html>

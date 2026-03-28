@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - RGIT Connect</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/admin.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="left">RGIT Connect - Admin Panel</div>
+    <div class="right">
+      <a href="/home.html">Home</a>
+      <a href="/share.html">Share</a>
+      <a href="/search.html">Search</a>
+      <a href="/doubts.html">Doubts</a>
+      <a href="/announcements.html">Announcements</a>
+      <form method="post" action="/api/auth/logout" style="display:inline"><button type="submit" style="margin-top: 0px;">Logout</button></form>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Admin Panel</h1>
+    
+    <section>
+      <h2>Pending Resource Approvals</h2>
+      <div id="pending-resources">
+        <p>Loading...</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Approved Resources</h2>
+      <div id="approved-resources">
+        <p>Loading...</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Make User Admin</h2>
+      <form id="make-admin-form">
+        <label>User Email</label>
+        <input type="email" name="email" placeholder="Enter user email" required />
+        <button type="submit">Make Admin</button>
+      </form>
+      <div id="admin-message"></div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGIT Connect - Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/login.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Login</h1>
+
+    <section id="login-panel" class="auth-panel">
+      <form id="loginForm" method="post" action="/api/auth/login">
+        <label>Email</label>
+        <input type="email" name="username" placeholder="Enter your email" required />
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required />
+        <label class="remember"><input type="checkbox" name="remember-me"/> Remember me</label>
+        <button type="submit">Login</button>
+      </form>
+      <p><button id="forgot-password-link" type="button" class="link-button">Reset my password</button></p>
+    </section>
+
+    <section id="reset-request-panel" class="auth-panel" hidden>
+      <label>Email</label>
+      <input id="reset-email" type="email" placeholder="Enter your account email" />
+      <button id="send-reset-code" type="button">Send Reset Code</button>
+      <p><button id="back-to-login-request" type="button" class="link-button">Back to login</button></p>
+    </section>
+
+    <section id="reset-verify-panel" class="auth-panel" hidden>
+      <p class="auth-helper">Enter the 8-digit code sent to your email.</p>
+      <label>Reset Code</label>
+      <input id="reset-code" type="text" inputmode="numeric" maxlength="8" placeholder="Enter 8-digit code" />
+      <button id="verify-reset-code" type="button">Verify Code</button>
+      <p><button id="back-to-login-verify" type="button" class="link-button">Back to login</button></p>
+    </section>
+
+    <section id="reset-password-panel" class="auth-panel" hidden>
+      <p class="auth-helper">Code verified. Set your new password below.</p>
+      <label>New Password</label>
+      <input id="reset-new-password" type="password" placeholder="Enter new password" />
+      <button id="update-password" type="button">Update Password</button>
+      <p><button id="back-to-login-password" type="button" class="link-button">Back to login</button></p>
+    </section>
+
+    <div id="message" class="status-message" aria-live="polite"></div>
+    <p><a class="text-link" href="/register.html">Don't have an account? Register here</a></p>
+    <p><a class="text-link" href="/">Back to Home</a></p>
+  </div>
+</body>
+</html>
